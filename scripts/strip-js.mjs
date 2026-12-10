@@ -1,9 +1,13 @@
-// Post-build : le CV n'a aucun composant client, le runtime React (≈175 Ko gzip)
-// ne sert donc qu'à l'hydratation. On le retire des pages HTML exportées.
+// Post-build, exécuté après `next build` (export statique dans out/) :
+// 1. le CV n'a aucun composant client : le runtime React (≈ 175 Ko gzip) ne sert
+//    qu'à l'hydratation, on retire donc tous les <script> ;
+// 2. la feuille de style (< 1 Ko) est intégrée dans un <style> : la page entière
+//    se charge en UNE seule requête HTTP.
 import { readdir, readFile, writeFile, rm } from "node:fs/promises";
 import { join } from "node:path";
 
 const OUT = "out";
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 async function walk(dir) {
   const entries = await readdir(dir, { withFileTypes: true });
@@ -14,18 +18,34 @@ async function walk(dir) {
 }
 
 const files = await walk(OUT);
+const cssCache = new Map();
+async function css(href) {
+  if (!cssCache.has(href)) {
+    const local = join(OUT, href.slice(basePath.length));
+    cssCache.set(href, (await readFile(local, "utf8")).replace(/\/\*[\s\S]*?\*\//g, "").trim());
+  }
+  return cssCache.get(href);
+}
+
 let before = 0, after = 0;
 for (const file of files.filter((f) => f.endsWith(".html"))) {
-  const html = await readFile(file, "utf8");
-  const stripped = html
+  let html = await readFile(file, "utf8");
+  before += html.length;
+  html = html
     .replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "")
-    .replace(/<link\b[^>]*rel="(?:preload|modulepreload)"[^>]*as="script"[^>]*\/?>/g, "")
-    .replace(/<link\b[^>]*as="script"[^>]*rel="(?:preload|modulepreload)"[^>]*\/?>/g, "");
-  before += html.length; after += stripped.length;
-  await writeFile(file, stripped);
+    .replace(/<link\b[^>]*\bas="script"[^>]*\/?>/g, "")
+    // Marqueurs de streaming React (Suspense), inutiles sans JS : 1 élément DOM de moins.
+    .replace(/<!--\/?\$-->/g, "")
+    .replace(/<div hidden="">\s*<\/div>/g, "");
+  for (const [tag, href] of [...html.matchAll(/<link rel="stylesheet" href="([^"]+)"[^>]*\/?>/g)].map((m) => [m[0], m[1]])) {
+    html = html.replace(tag, `<style>${await css(href)}</style>`);
+  }
+  after += html.length;
+  await writeFile(file, html);
 }
-// Fichiers JS et payloads RSC devenus inutiles : on ne les publie pas.
+
+// JS, payloads RSC et CSS (désormais intégré) ne sont plus publiés.
 await Promise.all(
-  files.filter((f) => f.endsWith(".js") || f.endsWith(".txt")).map((f) => rm(f))
+  files.filter((f) => /\.(js|txt|css)$/.test(f)).map((f) => rm(f))
 );
-console.log(`strip-js : HTML ${before} → ${after} octets, JS et payloads RSC supprimés.`);
+console.log(`strip-js : HTML ${before} → ${after} octets, JS supprimé, CSS intégré (${cssCache.size} fichier).`);

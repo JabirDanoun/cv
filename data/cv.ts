@@ -72,7 +72,7 @@ export const cv = {
     {
       name: "CV éco-conçu",
       description:
-        "Ce site : Next.js en export statique, aucun JavaScript côté client, polices système, aucune image ni traceur, ≈ 3 Ko compressés.",
+        "Ce site : Next.js en export statique, aucun JavaScript côté client, polices système, aucune image ni traceur : une seule requête de ≈ 2,4 Ko.",
       href: "https://github.com/JabirDanoun/cv",
     },
   ],

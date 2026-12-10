@@ -1,6 +1,6 @@
 # CV — Next.js éco-conçu
 
-CV en export statique Next.js, sans JavaScript côté client (≈ 3 Ko compressés).
+CV en export statique Next.js, sans JavaScript côté client (une seule requête, ≈ 2,4 Ko compressés).
 
 - Modifier le contenu : `data/cv.ts`
 - Développement : `npm run dev`

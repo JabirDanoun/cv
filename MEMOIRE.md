@@ -14,10 +14,10 @@
 ## 2. Bonnes pratiques mises en œuvre sur mon CV
 
 1. **Zéro JavaScript envoyé** : le CV ne contient aucun composant client. Un script post-build (`scripts/strip-js.mjs`) retire le runtime React inutile : **≈ 175 Ko gzip de JS → 0 Ko**.
-2. **Poids de page minimal** : HTML 2,1 Ko + CSS 0,9 Ko compressés, soit **≈ 3 Ko et 2 requêtes** pour toute la page.
-3. **Aucune ressource externe** : polices système (pas de police téléchargée), aucune image (pas de photo, pas d'icônes), aucun traceur, aucune analytics, aucun CDN tiers.
-4. **Thème sombre automatique** (`prefers-color-scheme`) : moins d'énergie consommée sur les écrans OLED, sans bouton ni JavaScript.
-5. **Feuille de style d'impression** : version noir et blanc sur une page, sans pied de page — moins d'encre et de papier si le CV est imprimé.
-6. **HTML sémantique et accessible** : `lang="fr"`, titres hiérarchisés, `<address>`, `<dl>`, sections étiquetées ; un site lisible par tous et par les moteurs de recherche, sans surcouche.
-7. **Hébergement statique mutualisé** : GitHub Pages sert des fichiers via un CDN existant, sans serveur dédié ; le déploiement se fait automatiquement par GitHub Actions uniquement lors d'un *push*.
-8. **Maintenabilité** : toutes les données sont dans un seul fichier (`data/cv.ts`), le code tient en trois fichiers, ce qui limite la dette technique et prolonge la durée de vie du site.
+2. **Une seule requête, 2,4 Ko** : la feuille de style (< 1 Ko) est intégrée dans le HTML au build, la page entière tient en **une requête HTTP de ≈ 2,4 Ko compressés**.
+3. **DOM minimal (95 → 39 éléments)** : structure plate (un titre + un paragraphe par entrée, puces en texte avec `white-space: pre-line`), balises `<head>` réduites au nécessaire. L'EcoIndex est passé de 92 à [score] / 100.
+4. **Aucune ressource externe** : polices système (pas de police téléchargée), aucune image (pas de photo, pas d'icônes), aucun traceur, aucune analytics, aucun CDN tiers.
+5. **Thème sombre automatique** (`prefers-color-scheme`) : moins d'énergie consommée sur les écrans OLED, sans bouton ni JavaScript.
+6. **Feuille de style d'impression** : version noir et blanc, sans pied de page — moins d'encre et de papier si le CV est imprimé.
+7. **HTML sémantique sobre** : `lang="fr"`, titres hiérarchisés `h1 → h3`, `<main>`, `<address>` ; lisible par tous et par les moteurs de recherche, sans surcouche.
+8. **Hébergement statique et maintenabilité** : GitHub Pages sert des fichiers via un CDN existant, déploiement par GitHub Actions uniquement lors d'un *push* ; toutes les données sont dans un seul fichier (`data/cv.ts`).

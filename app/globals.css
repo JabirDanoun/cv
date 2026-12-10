@@ -1,25 +1,17 @@
-/* Une seule feuille de style, polices système (aucun téléchargement de police). */
+/* Feuille de style intégrée dans le HTML au build (0 requête supplémentaire). */
 :root {
   --bg: #fbfbf8;
   --fg: #1d201d;
-  --muted: #5c625c;
-  --line: #dcdfd8;
-  --accent: #2f6b3a;
+  --mu: #5c625c;
+  --ln: #dcdfd8;
+  --ac: #2f6b3a;
   color-scheme: light dark;
 }
 
 /* Thème sombre automatique : moins d'énergie sur les écrans OLED. */
 @media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #121412;
-    --fg: #e6e8e3;
-    --muted: #9aa198;
-    --line: #2b2f2b;
-    --accent: #8cc795;
-  }
+  :root { --bg: #121412; --fg: #e6e8e3; --mu: #9aa198; --ln: #2b2f2b; --ac: #8cc795; }
 }
-
-* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -28,73 +20,45 @@ body {
   font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
-main {
-  max-width: 46rem;
-  margin: 0 auto;
-  padding: 3rem 1.25rem 2rem;
-}
+main { max-width: 46rem; margin: 0 auto; padding: 3rem 1.25rem 2rem; }
 
-a { color: var(--accent); text-underline-offset: 2px; }
+a { color: var(--ac); text-underline-offset: 2px; }
 
 h1 { font-size: 2.25rem; line-height: 1.1; margin: 0; letter-spacing: -0.02em; }
 h2 {
   font-size: 0.8rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--muted);
+  color: var(--mu);
   margin: 2.5rem 0 1rem;
   padding-bottom: 0.4rem;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--ln);
 }
-h3 { font-size: 1rem; margin: 0; }
+h3 { font-size: 1rem; margin: 1.25rem 0 0; }
+h2 + h3 { margin-top: 0; }
+h3 + p { margin: 0.3rem 0 0; }
 
-.title { margin: 0.4rem 0 1rem; font-size: 1.125rem; color: var(--muted); }
+/* Les puces sont des retours à la ligne dans le texte. */
+p { margin: 0; white-space: pre-line; }
 
-address {
-  font-style: normal;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 1.25rem;
-  font-size: 0.95rem;
-}
+.t { margin: 0.4rem 0 1rem; font-size: 1.125rem; color: var(--mu); }
+address { font-style: normal; font-size: 0.95rem; }
 
-.timeline, .projects { list-style: none; margin: 0; padding: 0; }
-.timeline > li, .projects > li { margin-bottom: 1.25rem; }
-.timeline ul { margin: 0.4rem 0 0; padding-left: 1.1rem; }
-.entry-head {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
-.org { font-weight: 400; color: var(--muted); }
-.period { color: var(--muted); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
-.projects p { margin: 0.25rem 0 0; }
-
-.skills { margin: 0; display: grid; gap: 0.5rem; }
-.skills div { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem; }
-.skills dt { font-weight: 600; }
-.skills dd { margin: 0; }
-
-footer {
+.f {
   margin-top: 3rem;
   padding-top: 1rem;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--ln);
   font-size: 0.85rem;
-  color: var(--muted);
+  color: var(--mu);
 }
 
-@media (max-width: 30rem) {
-  .skills div { grid-template-columns: 1fr; gap: 0; }
-}
-
-/* Impression : une page, noir sur blanc, pas de pied de page — moins d'encre et de papier. */
+/* Impression : une page, noir sur blanc, sans pied de page — moins d'encre et de papier. */
 @media print {
-  :root { --bg: #fff; --fg: #000; --muted: #444; --line: #bbb; --accent: #000; }
+  :root { --bg: #fff; --fg: #000; --mu: #444; --ln: #bbb; --ac: #000; }
   body { font-size: 10.5pt; }
   main { max-width: none; padding: 0; }
   h2 { margin: 1.2rem 0 0.5rem; }
   a { text-decoration: none; }
-  footer { display: none; }
+  .f { display: none; }
   @page { margin: 1.4cm; }
 }
