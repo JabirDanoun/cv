@@ -27,6 +27,22 @@ async function css(href) {
   return cssCache.get(href);
 }
 
+// Sépare le bloc `@media print { … }` (accolades équilibrées) du reste du CSS.
+function splitPrint(source) {
+  const start = source.indexOf("@media print");
+  if (start < 0) return { screen: source, print: "" };
+  const open = source.indexOf("{", start);
+  let depth = 0, end = open;
+  for (; end < source.length; end++) {
+    if (source[end] === "{") depth++;
+    else if (source[end] === "}" && --depth === 0) break;
+  }
+  return {
+    screen: source.slice(0, start) + source.slice(end + 1),
+    print: source.slice(open + 1, end),
+  };
+}
+
 let before = 0, after = 0;
 for (const file of files.filter((f) => f.endsWith(".html"))) {
   let html = await readFile(file, "utf8");
@@ -38,7 +54,9 @@ for (const file of files.filter((f) => f.endsWith(".html"))) {
     .replace(/<!--\/?\$-->/g, "")
     .replace(/<div hidden="">\s*<\/div>/g, "");
   for (const [tag, href] of [...html.matchAll(/<link rel="stylesheet" href="([^"]+)"[^>]*\/?>/g)].map((m) => [m[0], m[1]])) {
-    html = html.replace(tag, `<style>${await css(href)}</style>`);
+    const { screen, print } = splitPrint(await css(href));
+    // Feuille d'impression déclarée à part (media="print") : bonne pratique RWEB_0031.
+    html = html.replace(tag, `<style>${screen}</style>` + (print ? `<style media="print">${print}</style>` : ""));
   }
   after += html.length;
   await writeFile(file, html);
