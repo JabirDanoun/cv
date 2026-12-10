@@ -1,23 +1,24 @@
-# CV éco-conçu avec Next.js — Mémoire
+# Mémoire — Un CV éco-conçu avec Next.js
 
-**Jabir Danoun — BUT Informatique 3ᵉ année** · Site : https://jabirdanoun.github.io/cv/ · Code : https://github.com/JabirDanoun/cv
+**Jabir Danoun — BUT Informatique 3ᵉ année**
+Site : https://jabirdanoun.github.io/cv/ · Code : https://github.com/JabirDanoun/cv
+**Résultat EcoIndex : 96 / 100 (note A)** — 1 requête, 39 éléments, 3 Ko.
 
-## 1. Intérêt de Next.js pour un site éco-responsable
+## 1. Pourquoi Next.js est intéressant pour un site éco-responsable
 
-1. **Génération statique (SSG / `output: "export"`)** : les pages sont calculées une seule fois au build, et non à chaque visite. Aucun serveur applicatif ne tourne en permanence : un simple hébergement de fichiers (GitHub Pages, CDN) suffit, ce qui réduit le calcul côté serveur et l'infrastructure.
-2. **React Server Components** : par défaut, les composants sont rendus côté serveur et n'envoient pas leur code au navigateur. Seuls les composants marqués `"use client"` ajoutent du JavaScript, ce qui oblige à justifier chaque octet d'interactivité.
-3. **Découpage automatique du code et chargement différé** : chaque route ne charge que son propre code ; `next/dynamic` et `React.lazy` permettent de ne télécharger un composant lourd que s'il est réellement affiché.
-4. **Optimisation des ressources intégrée** : `next/image` (redimensionnement, formats WebP/AVIF, `lazy loading`, dimensions fixées pour éviter les reflows) et `next/font` (polices auto-hébergées et réduites aux caractères utilisés, sans requête vers Google Fonts).
-5. **Build optimisé (Turbopack)** : minification, *tree-shaking* et CSS extrait en fichiers statiques mis en cache longtemps grâce à des noms de fichiers hachés.
-6. **Rendu incrémental (ISR) et cache** : pour un site plus dynamique, une page peut être régénérée périodiquement au lieu d'être recalculée à chaque requête.
+1. **Les pages sont créées à l'avance.** Next.js génère le HTML une seule fois, au moment du build. Le serveur n'a rien à calculer quand quelqu'un visite le site.
+2. **Pas besoin de serveur allumé en permanence.** Le site exporté est un simple dossier de fichiers. Il peut être hébergé gratuitement sur GitHub Pages.
+3. **Moins de JavaScript envoyé.** Avec les Server Components, le code reste sur le serveur par défaut. Seuls les composants interactifs envoient du JavaScript au navigateur.
+4. **Le code est découpé automatiquement.** Chaque page charge seulement le code dont elle a besoin, et pas celui de tout le site.
+5. **Les images et les polices sont optimisées.** `next/image` réduit la taille des images et les charge seulement quand elles sont visibles. `next/font` évite d'appeler Google Fonts.
+6. **Les fichiers sont compressés.** Au build, le code est minifié et le code inutile est supprimé.
 
-## 2. Bonnes pratiques mises en œuvre sur mon CV
+## 2. Bonnes pratiques appliquées sur mon CV
 
-1. **Zéro JavaScript envoyé** : le CV ne contient aucun composant client. Un script post-build (`scripts/strip-js.mjs`) retire le runtime React inutile : **≈ 175 Ko gzip de JS → 0 Ko**.
-2. **Une seule requête, 2,4 Ko** : la feuille de style (< 1 Ko) est intégrée dans le HTML au build, la page entière tient en **une requête HTTP de ≈ 2,4 Ko compressés**.
-3. **DOM minimal (95 → 39 éléments)** : structure plate (un titre + un paragraphe par entrée, puces en texte avec `white-space: pre-line`), balises `<head>` réduites au nécessaire. L'EcoIndex est passé de 92 à [score] / 100.
-4. **Aucune ressource externe** : polices système (pas de police téléchargée), aucune image (pas de photo, pas d'icônes), aucun traceur, aucune analytics, aucun CDN tiers.
-5. **Thème sombre automatique** (`prefers-color-scheme`) : moins d'énergie consommée sur les écrans OLED, sans bouton ni JavaScript.
-6. **Feuille de style d'impression** : version noir et blanc, sans pied de page — moins d'encre et de papier si le CV est imprimé.
-7. **HTML sémantique sobre** : `lang="fr"`, titres hiérarchisés `h1 → h3`, `<main>`, `<address>` ; lisible par tous et par les moteurs de recherche, sans surcouche.
-8. **Hébergement statique et maintenabilité** : GitHub Pages sert des fichiers via un CDN existant, déploiement par GitHub Actions uniquement lors d'un *push* ; toutes les données sont dans un seul fichier (`data/cv.ts`).
+1. **Zéro JavaScript.** Mon CV n'a pas besoin d'interactivité. J'ai retiré les 175 Ko de JavaScript ajoutés par Next.js.
+2. **Une seule requête.** Le CSS est placé directement dans le HTML. Toute la page se charge en une fois.
+3. **Une page très simple.** Le HTML contient seulement 39 éléments. La moitié des sites testés par EcoIndex en ont plus de 690.
+4. **Aucune ressource externe.** J'utilise les polices du système. Il n'y a ni image, ni traceur, ni publicité.
+5. **Un thème sombre automatique.** Le site suit le réglage de l'appareil. Un fond sombre consomme moins sur les écrans OLED.
+6. **Une version pour l'impression.** Si on imprime le CV, il sort en noir et blanc, sans décoration. Cela économise de l'encre et du papier.
+7. **Un hébergement sobre.** GitHub Pages utilise des serveurs déjà existants. Le site est mis à jour seulement quand je modifie le code.
