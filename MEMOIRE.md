@@ -1,6 +1,6 @@
 # CV éco-conçu avec Next.js — Mémoire
 
-**Jabir Danoun — BUT Informatique 3ᵉ année** · Site : `https://[votre-compte].github.io/cv/`
+**Jabir Danoun — BUT Informatique 3ᵉ année** · Site : https://jabirdanoun.github.io/cv/ · Code : https://github.com/JabirDanoun/cv
 
 ## 1. Intérêt de Next.js pour un site éco-responsable
 
